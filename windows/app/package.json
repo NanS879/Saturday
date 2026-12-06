@@ -1,0 +1,10 @@
+{
+  "name": "saturday-integrated",
+  "version": "1.0.2",
+  "main": "main.cjs",
+  "private": true,
+  "dependencies": {
+    "tesseract.js": "7.0.0",
+    "@tesseract.js-data/chi_sim": "1.0.0"
+  }
+}

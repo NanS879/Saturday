@@ -1,0 +1,7 @@
+.todo-dialog-layer{position:relative;overflow:visible}
+.todo-item{cursor:pointer}
+/* Detail is the same four-card form as Add Todo, positioned beside the list. */
+.todo-detail-card.add-todo-panel{position:absolute;left:calc(100% + 35px);top:24px;z-index:12;width:698px;height:924px;aspect-ratio:auto;box-shadow:0 8px 30px #00000012}
+.prototype-layout.dock-right .todo-detail-card.add-todo-panel{left:auto;right:calc(100% + 35px)}
+.todo-detail-close{position:absolute;right:37px;top:43px;z-index:2;width:52px;height:52px;min-height:52px;padding:0;border:0;border-radius:50%;background:#f5f5f5;color:#333;font-size:34px;font-weight:300;line-height:1}
+.todo-detail-error{position:absolute;left:62px;bottom:94px;margin:0;font-size:20px;color:#a23535}

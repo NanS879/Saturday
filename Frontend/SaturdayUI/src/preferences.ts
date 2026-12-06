@@ -1,0 +1,5 @@
+import {useEffect,useState} from 'react'
+export type Preferences=Record<string,string|boolean>
+export function readPreferences():Preferences{try{return JSON.parse(localStorage.getItem('saturday-preferences')||'{}')}catch{return {}}}
+export function usePreferences(){const [preferences,setPreferences]=useState(readPreferences);useEffect(()=>{const sync=()=>{const value=readPreferences();setPreferences(value);document.documentElement.toggleAttribute('data-hide-priority',value['显示优先级']===false);document.documentElement.toggleAttribute('data-hide-duration',value['显示预计用时']===false)};sync();window.addEventListener('saturday-preferences',sync);return()=>window.removeEventListener('saturday-preferences',sync)},[]);return preferences}
+export function savePreference(key:string,value:string|boolean){const next={...readPreferences(),[key]:value};localStorage.setItem('saturday-preferences',JSON.stringify(next));window.dispatchEvent(new Event('saturday-preferences'));document.documentElement.classList.toggle('reduce-app-motion',next['动效']===false)}

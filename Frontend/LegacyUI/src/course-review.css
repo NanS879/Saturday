@@ -1,0 +1,76 @@
+.course-review-deck{width:698px;height:924px;position:relative;isolation:isolate}
+.course-review-hover-shell{width:100%;height:100%;position:relative;transform-origin:50% 68%}
+.course-review-panel{width:698px;height:924px;box-sizing:border-box;border-radius:87px;background:#fff;padding:45px 37px 36px;display:flex;flex-direction:column;color:#151515;box-shadow:0 16px 42px #00000012;position:absolute;inset:0;backface-visibility:hidden;transform-origin:50% 68%}
+.course-review-front-card{z-index:2}
+.course-review-back-card{position:absolute;inset:0;z-index:1;cursor:pointer;transform-origin:50% 68%}
+.course-review-preview{pointer-events:none;background:#fbfbfb}
+.course-review-back-card:focus-visible{outline:none}
+.course-review-back-card:focus-visible .course-review-preview{outline:3px solid #777;outline-offset:3px}
+.course-review-back-card input,.course-review-back-card button{pointer-events:none}
+.course-review-deck.is-turning .course-review-front-card,.course-review-deck.is-selecting-next .course-review-front-card{pointer-events:none;will-change:transform,opacity}
+.course-review-deck.is-turning .course-review-back-card,.course-review-deck.is-selecting-next .course-review-back-card{pointer-events:none;will-change:transform}
+.course-review-deck.is-selecting-next .course-review-back-card{z-index:3}
+.course-review-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:0 25px}
+.course-review-heading>div{min-width:0;flex:1}
+.course-review-heading h1{font-size:48px;line-height:1.2;font-weight:400;margin:0}
+.course-review-heading p{font-size:22px;color:#8b8b8b;line-height:1.4;margin:12px 0 0}
+.course-review-heading .course-review-partial{font-size:20px;color:#8a5532;margin-top:6px}
+.course-review-close{border:0;background:#f5f5f5;border-radius:50%;width:56px;height:56px;flex:none;align-self:flex-start;padding:0;display:grid;place-items:center;color:#333;cursor:pointer}
+.course-review-close svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.course-review-body{display:flex;flex-direction:column;gap:15px;margin-top:65px;min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.course-review-body::-webkit-scrollbar{display:none}
+.course-review-source{display:flex;align-items:center;gap:15px;font-size:22px;min-height:42px;color:#696969}
+.course-review-source span{border-radius:22px;background:#f3f3f3;padding:8px 16px;color:#303030}
+.course-review-source strong{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.course-review-source label{display:flex;align-items:center;gap:12px;min-width:0;flex:1;color:#777}
+.course-review-source small{font-size:20px;white-space:nowrap}
+.course-review-source input{min-width:0;flex:1;border:0;border-radius:20px;background:#f7f7f7;padding:9px 14px;color:#303030;font-size:22px;outline:none}
+.course-review-source input:focus-visible{box-shadow:inset 0 0 0 2px #8b8b8b}
+.course-review-field,.course-review-state,.course-review-date-row{box-sizing:border-box;width:100%;height:108px;min-height:108px;border:0;border-radius:61px;background:#f9f9f9;padding:0 39px;min-width:0;position:relative;color:#171717}
+.course-review-field{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.course-review-field>span,.course-review-state h2,.course-review-date-copy h2{font-size:29px;font-weight:400;line-height:1.25;color:#171717;white-space:nowrap;margin:0}
+.course-review-field input{box-sizing:border-box;min-width:0;border:0;background:transparent;color:#171717;padding:0;font-size:27px;font-weight:400;outline:none;font-family:inherit}
+.course-review-field input:focus-visible{box-shadow:inset 0 0 0 2px #8b8b8b}
+.course-review-title{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px}
+.course-review-title>span{font-size:20px;color:#888}
+.course-review-title input{height:38px;width:100%;font-size:29px}
+.course-review-course input{height:48px;flex:1;text-align:right;text-overflow:ellipsis}
+.course-review-subitems{background:#f9f9f9;border-radius:36px;padding:18px 39px;color:#666;font-size:21px;flex:none}
+.course-review-subitems ul{max-height:142px;overflow:auto;margin:10px 0 0;padding-left:28px;color:#333;line-height:1.5}
+.course-review-subitems li+li{margin-top:4px}
+.course-review-state{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.course-review-state-hint{position:absolute;right:39px;top:13px;color:#a34343;font-size:20px;line-height:1.4}
+.course-review-state>div{display:flex;gap:10px;width:320px;flex:none}
+.course-review-state button{height:66px;flex:1;border:0;border-radius:33px;background:#fff;color:#555;font-size:23px;cursor:pointer}
+.course-review-state button.is-selected{background:#171717;color:#fff}
+.course-review-state button:focus-visible,.course-review-actions button:focus-visible,.course-review-close:focus-visible{outline:2px solid #767676;outline-offset:3px}
+.course-review-date-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.course-review-date-copy{min-width:0;flex:1}
+.course-review-date-copy p{font-size:20px;line-height:1.35;color:#8b8b8b;margin:7px 0 0}
+.course-review-date-actions{display:flex;align-items:center;gap:0;flex:none}
+.course-review-picker-trigger{height:48px;border:0;background:transparent;color:#777;padding:0;font-size:26px;font-weight:400;text-align:right;cursor:pointer;font-family:inherit}
+.course-review-picker-trigger:first-child{min-width:116px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.course-review-picker-trigger:last-child{min-width:100px;margin-left:12px;padding-left:18px;border-left:1px solid #c8c8c8}
+.course-review-picker-trigger:focus-visible{outline:2px solid #777;outline-offset:3px}
+.course-review-deadline-editor.deadline-editor{left:calc(100% + 35px);right:auto;top:555px;width:560px;height:300px;z-index:20;border-radius:36px}
+.prototype-layout.dock-right .course-review-deadline-editor.deadline-editor{left:auto;right:calc(100% + 35px)}
+.course-review-deadline-editor .deadline-editor-date,.course-review-deadline-editor .deadline-editor-time{width:280px;padding:24px}
+.course-review-deadline-editor .deadline-editor-date>span,.course-review-deadline-editor .deadline-editor-time>span{font-size:24px;line-height:1.4}
+.course-review-date-viewport{height:210px;overflow:hidden;padding-top:20px}
+.course-review-deadline-editor .deadline-days{height:200px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y;gap:10px;margin-top:0}
+.course-review-deadline-editor .deadline-days::-webkit-scrollbar{display:none}
+.course-review-deadline-editor .deadline-days button,.course-review-deadline-editor .deadline-time-picker button{height:60px;min-height:60px;flex:0 0 60px;font-size:29px;border-radius:20px;width:100%}
+.course-review-deadline-editor .deadline-days button{padding-left:20px}
+.course-review-deadline-editor .deadline-days button.is-selected::after{top:26px;right:18px}
+.course-review-deadline-editor .deadline-time-viewport{height:210px;padding:20px 0 0}
+.course-review-deadline-editor .deadline-time-picker{height:200px;gap:10px}
+.course-review-deadline-editor button:focus-visible{outline:2px solid #777;outline-offset:2px}
+.course-review-duration>div{display:flex;align-items:center;gap:5px;justify-content:flex-end;min-width:0}
+.course-review-duration input{width:90px;height:48px;text-align:right;font-size:27px}
+.course-review-duration>div>span{font-size:24px;color:#777}
+.course-review-error{font-size:21px;line-height:1.4;color:#a52d2d;margin:0}
+.course-review-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:auto;padding:18px 25px 0 0;flex:none}
+.course-review-actions button{height:52px;min-width:127px;border:0;border-radius:27px;padding:0 25px;background:#f3f3f3;color:#333;font-size:24px;cursor:pointer}
+.course-review-actions button:last-child{background:#171717;color:#fff}
+.course-review-actions button:disabled{opacity:.6;cursor:default}
+.course-review-actions button:active,.course-review-state button:active{transform:scale(.97)}

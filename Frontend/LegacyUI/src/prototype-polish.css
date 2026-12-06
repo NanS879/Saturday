@@ -1,0 +1,122 @@
+/* Layout adaptation only. Component geometry and motion come from the supplied Figma export. */
+:root{--font-ui:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+html,body,input,button,textarea,select,.task-prototype,.task-prototype *{font-family:var(--font-ui)!important;font-synthesis:none;-webkit-font-smoothing:antialiased}
+html,body,#root,.task-prototype{margin:0;background:transparent!important}
+.prototype-layout{zoom:.46;position:fixed;isolation:isolate;user-select:none;touch-action:none}
+.prototype-layout input,.prototype-layout textarea{user-select:text;touch-action:auto}
+.floating-controls,.floating-list{cursor:grab;touch-action:none}
+.floating-controls button{cursor:pointer}
+.floating-controls img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.prototype-layout.is-dragging,.prototype-layout.is-dragging *{cursor:grabbing!important}
+.prototype-layout{width:98px;transition:transform 560ms var(--motion-ios-settle),opacity 480ms ease}
+.prototype-layout>section:not(.floating-controls){position:absolute;left:138px;top:0;max-height:calc(217.39dvh - 24px);overflow:visible}
+.prototype-layout[data-open-left=true]>section:not(.floating-controls){left:auto;right:138px;transform-origin:right center}
+.floating-list{height:310px;transition:height 560ms var(--motion-ios-spring)}
+.rail-expanded .floating-list{height:510px}
+.calendar-button{opacity:1;visibility:hidden;clip-path:inset(0 0 100% 0);transform:translateY(-18px);pointer-events:none;transition:transform 560ms var(--motion-ios-spring),clip-path 560ms var(--motion-ios-spring),visibility 0s 560ms}
+.rail-expanded .calendar-button{visibility:visible;clip-path:inset(0);transform:none;pointer-events:auto;transition-delay:0s}
+.slider-control{top:112px;transition:transform 560ms var(--motion-ios-spring)}
+.rail-expanded .slider-control{transform:translateY(200px)}
+.prototype-layout:not(.rail-expanded) .slider-control input{pointer-events:none}
+.round-action{opacity:1;visibility:hidden;clip-path:inset(0 0 100% 0);transform:translateY(-36px);pointer-events:none;transition:transform 560ms var(--motion-ios-spring),clip-path 560ms var(--motion-ios-spring),visibility 0s 560ms}
+.rail-expanded .round-action{visibility:visible;clip-path:inset(0);transform:none;pointer-events:auto;transition-delay:0s}
+.prototype-layout.dock-right.panel-is-closing>section:not(.floating-controls){transform:translateX(10px) scale(.975)}
+.task-dialog-layer,.calendar-dialog-layer,.todo-dialog-layer,.recognition-dialog-layer,.add-todo-dialog-layer,.settings-dialog-layer{width:698px;flex-shrink:0}
+.prototype-layout>section:not(.floating-controls){transform-origin:left center;transition:opacity 320ms var(--motion-ios-settle),transform 320ms var(--motion-ios-settle)}
+.prototype-layout.gsap-motion .task-window,.prototype-layout.gsap-motion .calendar-panel,.prototype-layout.gsap-motion .todo-panel,.prototype-layout.gsap-motion .recognition-panel,.prototype-layout.gsap-motion .add-todo-panel,.prototype-layout.gsap-motion .settings-panel{animation:none}
+.prototype-layout.panel-is-closing>section:not(.floating-controls){opacity:0;transform:translateX(-10px) scale(.975);pointer-events:none}
+.todo-item h2{max-width:440px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-title{font-size:48px}.task-description{font-size:16px}
+/* These panels share the 46% canvas scale, but their small text needs its own optical sizing. */
+.calendar-panel,.settings-panel{--font-ui:'Microsoft YaHei UI','Microsoft YaHei',Arial,'PingFang SC','Hiragino Sans GB',sans-serif}
+/* Enlarge settings only; preserve type sizes and all existing motion. */
+.prototype-layout>.settings-dialog-layer{width:1120px}
+.settings-panel{aspect-ratio:1120 / 960;border-radius:56px}
+.reduce-app-motion *{animation:none!important;transition:none!important}
+[data-hide-priority] .todo-dots{display:none}
+[data-hide-duration] .focus-estimate{display:none}
+.event-error{font-size:24px;line-height:1.5;color:#9c3030;margin-right:auto;max-width:380px}
+.recognition-intro,.add-todo-intro{font-size:24px;color:#737373}
+.focus-card p,.range-card>p,.add-todo-card p{font-size:24px;color:#737373}
+.add-todo-panel .deadline-editor{width:560px;height:300px;border-radius:36px}
+.deadline-editor .deadline-editor-date,.deadline-editor .deadline-editor-time{width:280px;padding:24px}
+.deadline-editor .deadline-editor-date>span,.deadline-editor .deadline-editor-time>span{font-size:24px;line-height:1.4;margin:0}
+.deadline-editor .deadline-days{gap:10px;margin-top:20px}
+.deadline-editor .deadline-days button,.deadline-editor .deadline-time-picker button{height:60px;min-height:60px;flex:0 0 60px;font-size:29px;border-radius:20px;width:100%}
+.deadline-editor .deadline-days button{padding-left:20px}
+.deadline-editor .deadline-days button.is-selected::after{top:26px;right:18px}
+.deadline-editor .deadline-time-viewport{height:210px;padding:20px 0 0}
+.deadline-editor .deadline-time-picker{height:200px;gap:10px}
+.event-composer:not(.is-existing-view) .event-time-control{margin-right:18px}
+.add-todo-panel:has(.deadline-editor){overflow:visible}
+.add-todo-panel .deadline-editor{left:calc(100% + 35px);right:auto;top:513px;z-index:10;border-radius:36px}
+.event-composer.is-existing-view{height:640px;padding-top:36px}
+.event-composer.is-existing-view .event-composer-date{font-size:29px;line-height:1.4}
+.event-composer.is-existing-view .existing-event-list{max-height:390px;gap:20px;margin-top:28px}
+.event-composer.is-existing-view .existing-event-card{min-height:108px;padding:22px 28px;border-radius:36px;gap:20px}
+.event-composer.is-existing-view .existing-event-card h3{font-size:29px;line-height:1.4;overflow-wrap:anywhere}
+.event-composer.is-existing-view .existing-event-card p{font-size:24px;line-height:1.5;margin-top:8px}
+.event-composer.is-existing-view .existing-event-delete{width:72px;height:72px;font-size:29px;line-height:72px}
+.event-composer.is-existing-view .event-add-entry{height:42px;min-width:127px;width:127px;border-radius:27px;font-size:22px;padding:0}
+.event-composer.is-existing-view .event-collapse-button{height:72px;font-size:29px}
+/* New calendar event sheet: same 29px type / 72px controls as shared cards. */
+.event-composer:not(.is-existing-view){height:640px;padding-top:36px}
+.event-composer:not(.is-existing-view) .event-composer-header h2{font-size:29px;line-height:1.4}
+.event-composer:not(.is-existing-view) .event-composer-header p{font-size:24px;line-height:1.5;margin-top:10px}
+.event-composer:not(.is-existing-view) .event-title-field{margin-top:28px;height:108px}
+.event-composer:not(.is-existing-view) .event-title-input{height:108px;border-radius:36px;font-size:29px;padding-left:24px}
+.event-composer:not(.is-existing-view) .calendar-category-dropdown{top:18px;right:18px}
+.event-composer:not(.is-existing-view) .event-composer-row{height:96px}
+.event-composer:not(.is-existing-view) .event-composer-row>span{font-size:29px}
+.event-composer:not(.is-existing-view) .event-time-control{height:72px;width:220px;justify-content:flex-end;padding:0 16px;background:#f7f7f7;border-radius:36px;gap:10px}
+.event-composer:not(.is-existing-view) .event-time-input{height:72px;width:104px;font-size:29px}
+.event-composer:not(.is-existing-view) .event-time-trigger{height:72px;width:52px}
+.event-composer:not(.is-existing-view) .event-time-trigger img{width:20px;height:12px}
+.event-composer:not(.is-existing-view) .event-composer-footer>button{height:42px;font-size:22px;border-radius:27px}
+.event-composer:not(.is-existing-view) .event-create-button{width:127px}
+.calendar-panel:has(.event-time-picker){overflow:visible}
+.event-composer:not(.is-existing-view) .event-time-picker,.event-composer:not(.is-existing-view) .event-time-picker.is-end-time{left:calc(100% + 35px);right:auto;top:260px;bottom:auto;width:300px;height:300px;padding:20px 20px 80px;grid-template-columns:1fr 28px 1fr;border-radius:36px;z-index:8}
+.event-composer .event-time-column{height:200px;gap:10px;display:flex;flex-direction:column}
+.event-composer .event-time-column button{height:60px;min-height:60px;font-size:29px;border-radius:20px}
+.event-composer .event-time-separator{font-size:29px}
+.event-composer .event-time-confirm{width:127px;height:42px;font-size:22px;border-radius:27px;right:20px;bottom:18px}
+.saturday-dropdown{position:relative;width:220px;flex-shrink:0;z-index:4}.saturday-dropdown-trigger{display:flex;align-items:center;justify-content:space-between;width:220px;height:72px;padding:0 28px;background:#fff;border:0;border-radius:36px;color:#111;font:inherit;font-size:29px;cursor:pointer}.saturday-dropdown-trigger svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.saturday-dropdown-menu{position:absolute;top:84px;right:0;width:220px;padding:10px;background:#fff;border-radius:28px;box-shadow:0 8px 30px #00000012;z-index:20}.saturday-dropdown-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;height:62px;border:0;border-radius:20px;background:transparent;color:#555;padding:0 20px;font:inherit;font-size:27px;cursor:pointer}.saturday-dropdown-menu button:hover{background:#f4f4f4}.saturday-dropdown-menu button[aria-pressed=true]{background:#f0f0f0;color:#000}.saturday-dropdown button:focus-visible{outline:2px solid #888;outline-offset:3px}.task-category-dropdown{position:absolute;right:39px;top:18px;z-index:5}.task-name-card input{width:300px}.calendar-category-dropdown{position:absolute;right:20px;top:12px;z-index:5}.event-title-field{min-height:96px}.event-title-input{padding-right:252px!important}
+.recognition-software-select{position:relative;width:220px;height:72px;flex-shrink:0}.recognition-software-select select{appearance:none;-webkit-appearance:none;width:100%;height:100%;padding:0 58px 0 28px;background:#fff;color:#111;border:0;border-radius:36px;font:inherit;font-size:29px;cursor:pointer;touch-action:auto}.recognition-software-select svg{position:absolute;right:24px;top:24px;width:24px;height:24px;fill:none;stroke:#555;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.recognition-software-select select:focus-visible{outline:2px solid #888;outline-offset:4px}
+.recognition-with-software{aspect-ratio:698 / 1056}.recognition-software-card{position:absolute;left:37px;top:257px;width:624px;height:107.847px;padding:0 39px;background:#f9f9f9;border-radius:61px;display:flex;align-items:center;justify-content:space-between;gap:20px}.recognition-software-card h2{font-size:29px;white-space:nowrap}.recognition-software-options{display:flex;gap:10px}.recognition-software-options button{border:0;border-radius:22px;background:transparent;padding:8px 20px;color:#777;font:inherit;font-size:22px;line-height:1}.recognition-software-options button.is-selected{background:#000;color:#fff}.recognition-with-software .focus-card{top:385px}.recognition-with-software .range-card{top:513px}.recognition-scan-status{position:absolute;left:76px;bottom:14px;max-width:350px;font-size:16px;color:#888}
+.scan-software-card,.scan-boundary-card{position:absolute;left:37px;width:624px;background:#f9f9f9;border-radius:44px;padding:34px}.scan-software-card{top:220px}.scan-boundary-card{top:450px}.app-scan-panel h2{font-size:32px;margin-bottom:14px}.app-scan-panel .scan-software-card p,.app-scan-panel .scan-boundary-card p{font-size:24px;line-height:1.6;color:#888}.scan-software-options{display:flex;gap:16px;margin-top:24px}.scan-software-options button{flex:1;border:0;border-radius:28px;padding:17px;background:#ededed;font:inherit;font-size:26px;color:#555}.scan-software-options button.is-selected{background:#000;color:#fff}.app-scan-panel .scan-status{position:absolute;left:62px;right:62px;bottom:132px;font-size:22px;color:#888}.scan-start-button{position:absolute;bottom:48px;right:48px;border:0;border-radius:32px;background:#000;color:#fff;padding:18px 38px;font:inherit;font-size:28px}
+.source-settings{display:grid;gap:24px;font-size:26px}.source-settings label{display:grid;gap:12px}.source-settings input,.source-settings select{width:100%;border:0;border-radius:18px;padding:18px;background:#f5f5f5;font:inherit;color:#222}.source-actions{display:flex;gap:14px;flex-wrap:wrap}.source-actions button{border:0;border-radius:20px;background:#eee;padding:16px 22px;font:inherit;color:#111}.source-settings p{font-size:24px;line-height:1.6;color:#666;margin:0}
+.settings-heading{left:44px;top:36px}
+.settings-navigation{left:32px;top:148px;width:220px;height:auto;bottom:32px;border-radius:28px}
+.settings-navigation button{width:100%}
+.settings-content{left:284px;top:148px;width:804px;height:auto;bottom:32px;padding:3px 28px 32px}
+.settings-copy{overflow-wrap:anywhere}
+.settings-row-switch .settings-copy{flex:1}
+.settings-row-switch .setting-switch{flex-shrink:0}
+/* Calendar typography is defined by the original export in index.css:
+   dates 24/700, weekday labels 16/400, event captions 9.9/400. */
+.settings-heading p{font-size:26px;line-height:1.4;color:#767676;max-width:570px}
+.settings-navigation button{font-size:26px;line-height:1.35;padding:0 6px;height:58px;flex-shrink:0;white-space:nowrap}
+.settings-content h2{font-size:34px;line-height:1.35}
+.settings-content>header p,.settings-row p{font-size:26px;line-height:1.5;color:#767676}
+.settings-row{min-height:112px;padding:20px 0}
+.settings-copy{padding-right:10px}
+.settings-row h3{font-size:28px;line-height:1.4}
+.settings-row input{font-size:28px;height:54px}
+.setting-choice button,.setting-action,.setting-danger{font-size:26px;line-height:1.3;min-height:44px;height:auto;padding:6px 12px}
+.settings-confirmation strong{font-size:28px}
+.settings-confirmation p,.settings-confirmation button,.settings-toast{font-size:26px;line-height:1.4}
+.settings-confirmation button,.settings-toast{height:auto;min-height:42px}
+.companion-dialog,.companion-speech{animation:ios-popover-in 320ms var(--motion-ios-spring) both}
+.companion-dialog header{cursor:grab;touch-action:none;min-height:38px}
+.companion-root button{transition:background-color 240ms,transform 240ms var(--motion-ios-settle)}
+.companion-root button:active{transform:scale(.965)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.course-recognition-card{position:absolute;left:37px;top:385px;width:624px;min-height:304px;border-radius:44px;background:#f9f9f9;padding:34px 39px;display:flex;flex-direction:column;gap:18px}
+.course-recognition-card h2{font-size:29px;color:#171717;margin:0}
+.course-recognition-card>p{font-size:22px;line-height:1.4;color:#737373;margin:0}
+.course-recognition-actions{display:flex;gap:14px;margin-top:4px}
+.course-recognition-actions button{min-height:52px;border:0;border-radius:27px;padding:0 22px;background:#fff;color:#171717;font:inherit;font-size:22px;cursor:pointer}
+.course-recognition-actions button:last-child{background:#000;color:#fff}
+.course-recognition-actions button:disabled{opacity:.45;cursor:wait}
+.course-recognition-actions button:focus-visible{outline:2px solid #737373;outline-offset:3px}
+.course-recognition-card .course-recognition-status{font-size:19px;min-height:52px;overflow-wrap:anywhere}

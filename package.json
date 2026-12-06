@@ -1,0 +1,16 @@
+{
+  "name": "saturday-integrated-workspace",
+  "version": "1.0.2",
+  "private": true,
+  "description": "星期六 · 统一项目工作台与 Windows 本机业务层",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "scripts": {
+    "setup": "node scripts/manage.cjs setup",
+    "dev": "node scripts/manage.cjs dev",
+    "test": "node scripts/manage.cjs test",
+    "check": "node scripts/manage.cjs check",
+    "build": "node scripts/manage.cjs build"
+  }
+}

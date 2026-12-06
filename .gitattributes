@@ -1,0 +1,23 @@
+* text=auto
+*.md text eol=lf
+*.cjs text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+windows/*.bat text eol=crlf
+windows/*.ps1 text eol=crlf
+.github/workflows/*.yml text eol=lf
+*.png binary
+*.ico binary
+*.traineddata binary
+*.zip binary
+outputs/星期六-Windows-x64/星期六-win32-x64/星期六.exe filter=lfs diff=lfs merge=lfs -text
+windows/node_modules/electron/dist/electron.exe filter=lfs diff=lfs merge=lfs -text
+交付包/星期六_Windows_x64_1.0.0.zip filter=lfs diff=lfs merge=lfs -text
+交付包/星期六_Windows_x64_1.0.1.zip filter=lfs diff=lfs merge=lfs -text
+交付包/星期六_Windows_x64_1.0.2.zip filter=lfs diff=lfs merge=lfs -text

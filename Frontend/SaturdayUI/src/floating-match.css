@@ -1,0 +1,192 @@
+/* 悬浮窗向项目面板靠拢：灰底大圆角卡片、黑色胶囊按钮、日期用 Futura。
+   画布缩放 .46，这里的 1px ≈ 屏幕上 0.46px。三色专注点保持原样。 */
+.prototype-layout {
+  --ui-card: #f3f3f3;
+  --ui-text: #111111;
+  --ui-muted: #8b8b8b;
+}
+
+.recognition-panel > h1,
+.add-todo-panel > h1 {
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+
+.focus-card,
+.range-card,
+.recognition-software-card,
+.add-todo-card {
+  border-radius: 66px;
+}
+
+.course-recognition-card {
+  background: #f3f3f3;
+  border-radius: 66px;
+}
+
+.date-time-picker {
+  border-radius: 52px;
+}
+
+.date-choice,
+.time-picker button {
+  border-radius: 999px;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.date-choice.is-selected,
+.time-picker button.is-selected {
+  background: #111111;
+}
+
+.time-picker button {
+  background: #f3f3f3;
+}
+
+.month-navigation strong,
+.date-choice,
+.time-picker button {
+  font-family: Futura, 'Century Gothic', 'Avenir Next', var(--font-ui);
+}
+
+.range-card .confirm-button,
+.course-recognition-actions button:last-child,
+.add-todo-confirm {
+  background: #000000;
+  border-radius: 999px;
+}
+
+.course-recognition-actions button {
+  border-radius: 999px;
+}
+
+.saturday-dropdown-trigger,
+.saturday-dropdown-menu {
+  border-radius: 999px;
+}
+
+.saturday-dropdown-menu {
+  border-radius: 36px;
+}
+
+.saturday-dropdown-menu button {
+  border-radius: 999px;
+}
+
+/* 识别完成后的一行提示：去项目面板确认 */
+.recognition-inbox-notice {
+  align-items: center;
+  animation: inbox-notice-in 420ms cubic-bezier(.2, .8, .2, 1) both;
+  appearance: none;
+  background: #111111;
+  border: 0;
+  border-radius: 999px;
+  bottom: 30px;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: 26px;
+  height: 80px;
+  justify-content: space-between;
+  left: 37px;
+  padding: 0 40px;
+  position: absolute;
+  right: 37px;
+  transition: transform 200ms ease;
+}
+
+.recognition-inbox-notice b {
+  font-family: Futura, 'Century Gothic', 'Avenir Next', var(--font-ui);
+  font-size: 32px;
+  font-weight: 500;
+  margin: 0 4px;
+}
+
+.recognition-inbox-notice em {
+  background: #ffffff;
+  border-radius: 999px;
+  color: #111111;
+  font-size: 24px;
+  font-style: normal;
+  padding: 10px 26px;
+}
+
+.recognition-inbox-notice:active {
+  transform: scale(.98);
+}
+
+@keyframes inbox-notice-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.recognition-with-software.has-inbox-notice {
+  aspect-ratio: 698 / 1160;
+  transition: aspect-ratio 300ms ease;
+}
+
+/* 主菜单只留「整理当前任务」和「添加」两项 */
+.task-window { aspect-ratio: 698 / 440; }
+.task-organizer-card { height: 194px; top: 48px; }
+.add-task-button { align-items: center; display: flex; gap: 14px; height: 130px; justify-content: center; top: 262px; transition: background-color 200ms ease; }
+.add-task-button img, .add-task-button span { left: auto; position: static; top: auto; }
+.add-task-button:hover { background: #f3f3f3; }
+.add-todo-feedback { bottom: 62px; color: #8b8b8b; font-size: 22px; left: 62px; margin: 0; position: absolute; }
+/* 项目名可能较长 */
+.task-category-dropdown .saturday-dropdown, .task-category-dropdown .saturday-dropdown-trigger, .task-category-dropdown .saturday-dropdown-menu { width: 300px; }
+.task-category-dropdown .saturday-dropdown-trigger { gap: 10px; overflow: hidden; white-space: nowrap; }
+.task-name-card input { width: 250px; }
+
+/* 设置面板：照项目面板排版（灰侧栏 + 黑色胶囊选中 + 灰底大圆角卡片）。外层 .46 缩放，数值按 1/.46 放大 */
+.settings-panel.sp-panel { --sp: 2.174; aspect-ratio: auto; background: #fff; border-radius: calc(38px * var(--sp)); display: grid; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; gap: calc(18px * var(--sp)); grid-template-columns: calc(176px * var(--sp)) minmax(0, 1fr); height: calc(470px * var(--sp)); padding: calc(24px * var(--sp)); }
+.sp-side { background: #f3f3f3; border-radius: calc(32px * var(--sp)); display: flex; flex-direction: column; gap: calc(26px * var(--sp)); padding: calc(28px * var(--sp)) calc(12px * var(--sp)); }
+.sp-logo { align-self: flex-start; height: calc(26px * var(--sp)); margin-left: calc(14px * var(--sp)); width: auto; }
+.sp-nav { display: flex; flex-direction: column; gap: calc(8px * var(--sp)); }
+.sp-nav button { appearance: none; background: transparent; border: 0; border-radius: 999px; color: #525252; cursor: pointer; font: inherit; font-size: calc(13px * var(--sp)); height: calc(40px * var(--sp)); padding: 0 calc(16px * var(--sp)); text-align: left; transition: background-color 220ms ease, color 220ms ease; }
+.sp-nav button:hover { background: #ebebeb; }
+.sp-nav button.is-active { background: #000; color: #fff; }
+.sp-main { animation: sp-in 320ms cubic-bezier(.22, 1, .36, 1) both; display: flex; flex-direction: column; gap: calc(18px * var(--sp)); min-height: 0; min-width: 0; overflow-y: auto; scrollbar-width: none; }
+.sp-main::-webkit-scrollbar { display: none; }
+@keyframes sp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sp-head { padding: calc(6px * var(--sp)) calc(6px * var(--sp)) 0; }
+.sp-head h1 { color: #000; font-size: calc(36px * var(--sp)); font-weight: 400; line-height: 1.15; margin: 0; }
+.sp-head p { color: #8b8b8b; font-size: calc(13px * var(--sp)); line-height: 1.5; margin: calc(6px * var(--sp)) 0 0; }
+.sp-body { display: flex; flex-direction: column; gap: calc(12px * var(--sp)); }
+.sp-tile { background: #f3f3f3; border-radius: calc(32px * var(--sp)); display: flex; flex-direction: column; gap: calc(8px * var(--sp)); padding: calc(10px * var(--sp)); }
+.sp-row { align-items: center; background: #fff; border-radius: calc(24px * var(--sp)); display: flex; gap: calc(16px * var(--sp)); justify-content: space-between; min-height: calc(68px * var(--sp)); padding: calc(12px * var(--sp)) calc(14px * var(--sp)) calc(12px * var(--sp)) calc(22px * var(--sp)); }
+.sp-copy { min-width: 0; }
+.sp-copy h3 { color: #111; font-size: calc(15px * var(--sp)); font-weight: 500; line-height: 1.3; margin: 0; }
+.sp-copy p { color: #8b8b8b; font-size: calc(12px * var(--sp)); line-height: 1.4; margin: calc(3px * var(--sp)) 0 0; }
+.sp-choice { background: #f3f3f3; border-radius: 999px; display: flex; flex: 0 0 auto; gap: 0; padding: calc(4px * var(--sp)); }
+.sp-choice button { appearance: none; background: transparent; border: 0; border-radius: 999px; color: #595959; cursor: pointer; font: inherit; font-size: calc(13px * var(--sp)); height: calc(32px * var(--sp)); padding: 0 calc(14px * var(--sp)); transition: background-color 220ms ease, color 220ms ease; white-space: nowrap; }
+.sp-choice button.is-selected { background: #000; color: #fff; }
+.sp-input { background: #f3f3f3; border: 0; border-radius: 999px; color: #111; flex: 0 0 auto; font: inherit; font-size: calc(14px * var(--sp)); height: calc(40px * var(--sp)); outline: none; padding: 0 calc(18px * var(--sp)); user-select: text; width: calc(200px * var(--sp)); }
+.sp-input:focus { box-shadow: 0 0 0 calc(1.5px * var(--sp)) #000 inset; }
+.sp-switch { appearance: none; background: #d9d9d9; border: 0; border-radius: 999px; cursor: pointer; flex: 0 0 auto; height: calc(28px * var(--sp)); padding: 0; position: relative; transition: background-color 240ms ease; width: calc(48px * var(--sp)); }
+.sp-switch span { background: #fff; border-radius: 50%; height: calc(22px * var(--sp)); left: calc(3px * var(--sp)); position: absolute; top: calc(3px * var(--sp)); transition: transform 300ms cubic-bezier(.22, 1, .36, 1); width: calc(22px * var(--sp)); }
+.sp-switch.is-on { background: #000; }
+.sp-switch.is-on span { transform: translateX(calc(20px * var(--sp))); }
+.sp-nav button:focus-visible, .sp-choice button:focus-visible, .sp-switch:focus-visible { outline: 2px solid #777; outline-offset: 3px; }
+.sp-embed { background: #f3f3f3; padding: calc(18px * var(--sp)) calc(20px * var(--sp)); }
+.sp-embed .source-settings { font-size: calc(13px * var(--sp)); gap: calc(14px * var(--sp)); }
+.sp-embed .source-settings label { color: #595959; gap: calc(6px * var(--sp)); }
+.sp-embed .source-settings input, .sp-embed .source-settings select { background: #fff; border-radius: 999px; font-size: calc(14px * var(--sp)); height: calc(40px * var(--sp)); padding: 0 calc(18px * var(--sp)); }
+.sp-embed .source-actions { gap: calc(8px * var(--sp)); }
+.sp-embed .source-actions button { background: #fff; border-radius: 999px; cursor: pointer; font-size: calc(13px * var(--sp)); height: calc(36px * var(--sp)); padding: 0 calc(16px * var(--sp)); }
+.sp-embed .source-actions button:nth-child(2) { background: #000; color: #fff; }
+.sp-embed .source-settings p { color: #8b8b8b; font-size: calc(12px * var(--sp)); }
+.sp-embed .ai-settings { gap: calc(14px * var(--sp)); }
+.sp-embed .ai-provider { background: #fff; border-radius: calc(24px * var(--sp)); padding: calc(14px * var(--sp)); }
+.sp-embed .ai-settings-section, .sp-embed .ai-data-details { border-top: 0; padding-top: 0; }
+.sp-embed .ai-key-field { background: #fff; border-radius: 999px; }
+.sp-embed .ai-connection-actions button { background: #fff; border-radius: 999px; }
+.sp-embed .ai-connection-actions .ai-primary { background: #000; color: #fff; }
+.prototype-layout > .settings-dialog-layer { width: calc(640px * 2.174); }
+
+/* 识别设置去掉「专注节奏」后，时间范围卡片上移 */
+.recognition-with-software { aspect-ratio: 698 / 928; }
+.recognition-with-software.has-inbox-notice { aspect-ratio: 698 / 1032; }
+.recognition-with-software .range-card { top: 385px; }
+
+.rail-expanded .floating-list{height:790px}

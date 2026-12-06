@@ -1,0 +1,52 @@
+[
+  {
+    "ok": true,
+    "data": "C:\\Users\\nstsy\\AppData\\Local\\Temp\\saturday-tasks-test-Ky8iH2",
+    "node": "22.18.0",
+    "electron": "38.0.0",
+    "rootChildren": 2,
+    "bridge": true,
+    "storage": true,
+    "checks": [
+      "embedded-script-renders-no-source-text",
+      "clean-start-no-demo-injection",
+      "ui-project-task-create-acknowledged",
+      "ui-write-failure-preserves-draft-retry-no-duplicate",
+      "shared-pet-timer-completion-atomic",
+      "toolbar-today-calendar-add-surfaces-connected",
+      "today-todo-font-increased-other-project-font-unchanged",
+      "recognition-flow-no-overlap-scroll-actions-platform-switch",
+      "ui-candidate-confirm-single-canonical-task",
+      "ui-planning-enforces-slots-and-confirms-atomically",
+      "empty-and-delete-snapshots-do-not-resurrect-data",
+      "real-pdf-import-chunk-worker-extract-and-persist",
+      "visible-assets-loaded",
+      "display-controls-adjust-native-zoom-and-independent-font-size",
+      "display-reset-restores-defaults-and-saves-new-preferences",
+      "recognition-layout-at-130-percent-interface-140-percent-font-small-window"
+    ]
+  },
+  {
+    "ok": true,
+    "data": "C:\\Users\\nstsy\\AppData\\Local\\Temp\\saturday-tasks-test-Ky8iH2",
+    "node": "22.18.0",
+    "electron": "38.0.0",
+    "rootChildren": 2,
+    "bridge": true,
+    "storage": true,
+    "checks": [
+      "embedded-script-renders-no-source-text",
+      "display-and-font-preferences-restore-on-restart",
+      "real-process-restart-retains-form-draft-and-canonical-data"
+    ]
+  },
+  {
+    "ok": true,
+    "data": "C:\\Users\\nstsy\\AppData\\Local\\Temp\\saturday-tasks-test-Ky8iH2",
+    "node": "22.18.0",
+    "electron": "38.0.0",
+    "checks": [
+      "settings-exit-saves-draft-settles-timer-and-quits-process"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+import { useEffect, useRef, useState } from 'react'
+import { extractTasks, recommend, recordCompletion, type Task } from './taskLogic'
+import './workflow.css'
+import PetAvatar, { moodNames, type PetMood } from './PetAvatar'
+
+export default function Companion({tasks,add,complete,openTodos}:{tasks:Task[];add:(t:Task[])=>void;complete:(id:string)=>void;openTodos:()=>void}) {
+  const [view,setView]=useState<'chat'|'extract'|'plan'|null>(null)
+  const [offset,setOffset]=useState(()=>{try{return JSON.parse(localStorage.getItem('saturday-pet-position')||'{"x":0,"y":0}')}catch{return {x:0,y:0}}})
+  const [mood,setMood]=useState<PetMood>('calm')
+  const [petMoving,setPetMoving]=useState(false)
+  const lastInteraction=useRef(Date.now())
+  const moving=useRef<{x:number;y:number;ox:number;oy:number;left:number;right:number;top:number;bottom:number}|null>(null)
+  const dragMoved=useRef(false)
+  const [input,setInput]=useState(''); const [aliases,setAliases]=useState('');const [group,setGroup]=useState(false)
+  const [notice,setNotice]=useState('今天想先做哪件事？');const [gentle,setGentle]=useState(true);const [available,setAvailable]=useState(60);const [excluded,setExcluded]=useState<string>()
+  const [session,setSession]=useState<{id:string;title:string;start:number;elapsed:number;running:boolean}|null>(()=>{try{return JSON.parse(localStorage.getItem('saturday-focus-v2')||'null')}catch{return null}})
+  const [clock,setClock]=useState(Date.now());const [reason,setReason]=useState(false)
+  const petMood:PetMood=session?.running?'focus':view==='plan'?'thinking':mood
+  useEffect(()=>{localStorage.setItem('saturday-pet-position',JSON.stringify(offset))},[offset])
+  useEffect(()=>{const timer=setInterval(()=>{if(Date.now()-lastInteraction.current>120000)setMood('sleepy')},15000);return()=>clearInterval(timer)},[])
+  const best=recommend(tasks,available,gentle,excluded)
+  const finish=()=>{if(!session)return;const task=tasks.find(t=>t.id===session.id);if(task)recordCompletion(task,seconds);complete(session.id);setSession(null);setMood('happy');setNotice('这一项完成了，继续下一件还是休息一下？');setView(null)}
+  const start=(task:Task)=>{if(session&&session.id!==task.id){setNotice('先完成或结束当前计时，再开始下一件。');return}setSession({id:task.id,title:task.title,start:Date.now(),elapsed:0,running:true});setNotice(`开始计时了，我们先专心做「${task.title}」。`);setView(null)}
+  useEffect(()=>{const startEvent=(e:Event)=>start((e as CustomEvent<Task>).detail);const scan=()=>setView('extract');const ocr=(e:Event)=>{setInput((e as CustomEvent<string>).detail);setView('extract');setNotice('文字已识别，请检查后加入待办。')};window.addEventListener('saturday-start',startEvent);window.addEventListener('saturday-extract',scan);window.addEventListener('saturday-ocr',ocr);return()=>{window.removeEventListener('saturday-start',startEvent);window.removeEventListener('saturday-extract',scan);window.removeEventListener('saturday-ocr',ocr)}},[session])
+  useEffect(()=>{const timer=setInterval(()=>setClock(Date.now()),1000);return()=>clearInterval(timer)},[])
+  useEffect(()=>{localStorage.setItem('saturday-focus-v2',JSON.stringify(session))},[session])
+  const seconds=session?Math.max(0,Math.floor((session.elapsed+(session.running?clock-session.start:0))/1000)):0
+  const submit=()=>{const parsed=extractTasks(input,aliases,group);if(!parsed.length){setNotice('没有找到明确任务，请补充具体要求或调整称呼。');return}add(parsed);setNotice(`已整理 ${parsed.length} 项待办，可以在待办卡片修改。`);setInput('');setView('plan')}
+  return <aside className="companion-root" aria-label="桌宠与任务规划" style={{transform:`translate(${offset.x}px,${offset.y}px)`}} onPointerDown={e=>{
+    if(e.button!==0)return
+    const target=(e.target as HTMLElement).closest<HTMLElement>('.companion-pet,.companion-dialog header');if(!target||((e.target as HTMLElement).closest('button')&&target.tagName!=='BUTTON'))return
+    lastInteraction.current=Date.now();dragMoved.current=false;target.setPointerCapture(e.pointerId)
+    const pet=e.currentTarget.querySelector('.companion-pet')!.getBoundingClientRect()
+    moving.current={x:e.screenX,y:e.screenY,ox:offset.x,oy:offset.y,left:8-pet.left,right:window.innerWidth-8-pet.right,top:12-pet.top,bottom:window.innerHeight-64-pet.bottom}
+  }} onPointerMove={e=>{const m=moving.current;if(!m)return;const dx=e.screenX-m.x,dy=e.screenY-m.y;if(Math.hypot(dx,dy)>4){dragMoved.current=true;setPetMoving(true)}setOffset({x:m.ox+Math.max(m.left,Math.min(m.right,dx)),y:m.oy+Math.max(m.top,Math.min(m.bottom,dy))})}} onPointerUp={()=>{moving.current=null;setPetMoving(false)}} onPointerCancel={()=>{moving.current=null;setPetMoving(false)}} onLostPointerCapture={()=>{moving.current=null;setPetMoving(false)}}>
+    {view&&<section className="companion-dialog" aria-label={view==='extract'?'聊天任务提取':view==='plan'?'现在先做':'桌宠对话'}>
+      <header><strong>{view==='extract'?'整理当前聊天':view==='plan'?'现在先做':'和星期六说说'}</strong><button onClick={()=>setView(null)} aria-label="关闭">×</button></header>
+      {view==='chat'&&<div className="pet-mood-options" aria-label="桌宠表情">{(Object.keys(moodNames) as PetMood[]).map(item=><button key={item} aria-pressed={petMood===item} onClick={()=>{lastInteraction.current=Date.now();setMood(item)}}>{moodNames[item]}</button>)}<button onClick={()=>setOffset({x:0,y:0})}>回到右下角</button></div>}
+      {view==='plan'?<><p className="workflow-note">本地规则建议 · AI API 尚未接入</p><div className="workflow-options"><button aria-pressed={gentle} onClick={()=>{setGentle(true);setExcluded(undefined)}}>轻松一点</button><button aria-pressed={!gentle} onClick={()=>{setGentle(false);setExcluded(undefined)}}>稳妥推进</button></div><label className="workflow-label">今天可用时间<select value={available} onChange={e=>setAvailable(Number(e.target.value))}><option value={30}>30分钟</option><option value={60}>1小时</option><option value={120}>2小时</option><option value={240}>4小时</option></select></label>{best?<div className="next-action"><small>推荐下一步</small><h3>{best.title}</h3><p>{best.time} · {best.duration?`预计${best.duration}分钟`:'用时待补充'}</p><p>先花 {Math.min(best.duration??20,20,available)} 分钟推进，之后再决定是否继续。</p><button className="workflow-primary" onClick={()=>start(best)}>开始计时</button><div className="workflow-options"><button onClick={()=>{const other=tasks.filter(t=>!t.isCompleted&&t.id!==best.id);if(!other.length){setNotice('目前只有这一项待办，可以调整节奏。');return}setExcluded(best.id)}}>换一种安排</button><button onClick={()=>setReason(!reason)}>查看原因</button></div>{reason&&<p className="workflow-note">优先考虑已知截止时间，结合可用时间和所选节奏。未填写的用时不会被当成准确估计。</p>}</div>:<p>先添加一件待办，我再帮你安排。</p>}</>:<><p className="workflow-note">{view==='extract'?'粘贴聊天文字，或在 Mac 客户端导入剪贴板截图识别。提取结果直接进入待办，可编辑。':'可以告诉我待办要求，或输入“帮我安排”查看下一步。当前使用本地规则。'}</p>{view==='extract'&&<><label className="workflow-label">聊天类型<select value={group?'group':'single'} onChange={e=>setGroup(e.target.value==='group')}><option value="single">单聊</option><option value="group">群聊：仅与我有关</option></select></label>{group&&<label className="workflow-label">我的称呼<input value={aliases} onChange={e=>setAliases(e.target.value)} placeholder="多个称呼用逗号分隔；始终包含@所有人"/></label>}</>}<label className="workflow-label">{view==='extract'?'聊天内容':'待办要求'}<textarea value={input} onChange={e=>setInput(e.target.value)} placeholder="例如：明天下午三点前提交PPT，预计40分钟"/></label><div className="workflow-options">{view==='extract'&&<button onClick={()=>{const bridge=(window as any).webkit?.messageHandlers?.saturday;if(bridge)bridge.postMessage({action:'scanChat'});else setNotice('浏览器请粘贴文字；截图OCR需要Mac客户端。')}}>导入截图文字</button>}<button className="workflow-primary" disabled={!input.trim()} onClick={()=>{if(/帮我安排|先做什么|规划/.test(input)&&view==='chat'){setInput('');setView('plan')}else submit()}}> {view==='extract'?'提取并加入待办':'发送'}</button></div></>}
+    </section>}
+    <div className="companion-speech" role="status" aria-live="polite">{notice}{session&&<><div className="focus-title">{session.title}</div><div className="focus-clock">{String(Math.floor(seconds/60)).padStart(2,'0')}:{String(seconds%60).padStart(2,'0')}</div><div className="workflow-options"><button onClick={()=>setSession(s=>s?{...s,running:!s.running,elapsed:s.elapsed+(s.running?Date.now()-s.start:0),start:Date.now()}:s)}>{session.running?'暂停':'继续'}</button><button onClick={finish}>完成</button><button onClick={()=>{setSession(null);setNotice('计时已结束，任务仍保留在待办里。')}}>结束</button></div></>}</div>
+    <button className="companion-pet" onClick={()=>{if(dragMoved.current)return;lastInteraction.current=Date.now();const sequence:PetMood[]=['calm','happy','thinking','sleepy'];setMood(sequence[(sequence.indexOf(mood)+1)%sequence.length])}} onDoubleClick={()=>{if(!dragMoved.current)setView(view?null:'chat')}} onContextMenu={e=>{e.preventDefault();lastInteraction.current=Date.now();setView('plan')}} aria-label={`桌宠：${moodNames[petMood]}，拖动移动，点击换表情，双击对话，右键规划`} title="拖动移动 · 点击换表情 · 双击对话 · 右键规划"><PetAvatar mood={petMood} moving={petMoving} position={offset}/></button>
+    <div className="companion-shortcuts"><button onClick={openTodos}>待办</button><button onClick={()=>setView('plan')}>帮我安排</button><button onClick={()=>setView('chat')}>对话</button></div>
+  </aside>
+}

@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "data": "C:\\Users\\nstsy\\AppData\\Local\\Temp\\saturday-startup-MywpK8",
+  "node": "22.18.0",
+  "electron": "38.0.0",
+  "rootChildren": 2,
+  "bridge": true,
+  "storage": true
+}

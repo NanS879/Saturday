@@ -1,0 +1,10 @@
+{
+  "description": "Provides an interactive UI prototype with clickable icons and adjustable sliders exactly matching the original design for precise user testing and feedback.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

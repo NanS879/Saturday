@@ -1,0 +1,11 @@
+{
+  "version": "1.0.2",
+  "target": "Windows x64",
+  "electron": "38.0.0",
+  "nodeBuild": "24.22.1",
+  "files": 378,
+  "bytes": 433958926,
+  "executable": "outputs/星期六-Windows-x64/星期六-win32-x64/星期六.exe",
+  "executableSha256": "70673cbcad100b889623872182ef13fcfb15d59f45d3f8ffbe32200efeb87eee",
+  "iconSha256": "450915fc182363bf56cd1fc9ded11369058caf37486a3ca50ac97cde13ea0f7e"
+}

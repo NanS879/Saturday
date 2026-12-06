@@ -1,0 +1,42 @@
+{
+  "name": "saturday-windows",
+  "version": "1.0.2",
+  "private": true,
+  "description": "星期六 Windows 桌面版",
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "packageManager": "npm@11.13.0",
+  "scripts": {
+    "build:win": "node build.cjs",
+    "prepare:app": "node prepare.cjs",
+    "dev": "node dev.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "check:paths": "node tools/check-paths.cjs",
+    "check:artifact": "node tools/check-artifact.cjs",
+    "check:startup": "node tools/check-startup.cjs",
+    "check:panels": "node tools/check-panels.cjs",
+    "check:layout": "node tools/check-layout.cjs",
+    "check:tasks": "node tools/check-tasks.cjs",
+    "check:k": "node tools/check-k.cjs",
+    "check:j": "node tools/check-j.cjs",
+    "check:i": "node tools/check-i.cjs",
+    "check:defects": "node tools/check-defects.cjs",
+    "check:h2": "node tools/check-h2.cjs",
+    "check:h1": "node tools/check-h1.cjs",
+    "check:g": "node tools/check-g.cjs",
+    "check:g-ui": "node tools/check-g-ui.cjs",
+    "check:f": "node tools/check-f.cjs",
+    "check:projects": "node tools/check-projects.cjs",
+    "check:integration": "node tools/check-integration.cjs"
+  },
+  "dependencies": {
+    "tesseract.js": "7.0.0",
+    "@tesseract.js-data/chi_sim": "1.0.0"
+  },
+  "devDependencies": {
+    "electron": "38.0.0",
+    "@electron/packager": "18.4.0"
+  }
+}

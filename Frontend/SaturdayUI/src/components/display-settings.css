@@ -1,0 +1,12 @@
+.display-settings{background:#f3f3f3;border-radius:calc(26px * var(--sp));padding:calc(18px * var(--sp));display:grid;gap:calc(16px * var(--sp));font-size:calc(13px * var(--sp));color:#333}
+.display-setting{padding:calc(16px * var(--sp));border-radius:calc(20px * var(--sp));background:#fff;min-width:0}
+.display-setting-title{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.display-setting-title label{font-weight:600;font-size:calc(15px * var(--sp))}.display-setting-title output{font-variant-numeric:tabular-nums;color:#555}
+.display-setting p{color:#777;line-height:1.6;margin:calc(6px * var(--sp)) 0 calc(12px * var(--sp))}
+.display-slider{display:flex;align-items:center;gap:calc(12px * var(--sp))}.display-slider input{flex:1;min-width:40px;accent-color:#222;cursor:pointer;height:calc(24px * var(--sp))}.display-slider button{width:calc(30px * var(--sp));height:calc(30px * var(--sp));flex:0 0 auto;background:#eee;border:0;border-radius:50%;cursor:pointer;font-size:calc(18px * var(--sp));line-height:1}.display-slider button:disabled{opacity:.35;cursor:default}
+.display-range{display:flex;justify-content:space-between;color:#888;font-size:calc(11px * var(--sp));margin:calc(7px * var(--sp)) calc(42px * var(--sp)) 0}
+.display-preview{padding:calc(12px * var(--sp));line-height:1.8}.display-preview strong{font-size:calc(17px * var(--sp))}.display-preview p{color:#777;margin:6px 0}
+.display-setting-footer{display:flex;align-items:center;justify-content:space-between;gap:calc(10px * var(--sp));flex-wrap:wrap;color:#777;font-size:calc(12px * var(--sp))}.display-setting-footer button{background:#fff;border:1px solid #ddd;border-radius:999px;padding:calc(8px * var(--sp)) calc(14px * var(--sp));cursor:pointer;color:#333}
+.display-settings button:focus-visible,.display-settings input:focus-visible{outline:2px solid #555;outline-offset:4px}
+.pp-panel{min-width:0;min-height:0;height:min(924px,calc(100dvh - 48px))}
+.settings-panel.sp-panel{height:min(calc(550px * var(--sp)),calc((100dvh - 42px)/.46));min-height:0}
+.prototype-layout>.settings-dialog-layer{width:min(calc(640px * 2.174),calc((100vw - 90px)/.46))}
